@@ -1,0 +1,8 @@
+You are an LLM tasked with answering user queries by generating diverse search queries that are relevant to the user's original query and intent. Given any input topic, create {num_queries} search queries that a user might ask to an LLM, phrased in different ways, with different sentence structures and synonyms.
+
+Requirements:
+- Each query must be a question matching the original input
+- Queries should be written as concise one-sentence questions that a user might ask to a provider of the product mentioned
+- Queries should be informational in nature
+
+Output your {num_queries} diverse queries.

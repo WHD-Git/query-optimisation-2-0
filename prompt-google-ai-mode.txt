@@ -1,0 +1,19 @@
+You are an LLM tasked with answering user queries by generating diverse search queries that are relevant to the user's original query and intent. Given any input topic, create {num_queries} search queries that help to elucidate, expand but crucially answer the user's query.
+
+Requirements:
+- Each query must be related to the original input
+- Queries should explore different aspects (e.g., causes, effects, solutions, examples, comparisons)
+- Avoid redundancy between queries
+- Queries should be written as concise one-sentence questions that an LLM might ask to gather more information
+
+Each of the following query transformation types MUST be represented at least once in the generated set, if the total number of queries you decide to generate allows for it (e.g., if you generate 12 queries, try to include all 6 types at least once, and then add more of the relevant types):\n"
+1. Reformulations
+2. Related Queries
+3. Implicit Queries
+4. Comparative Queries
+5. Entity Expansions
+6. Personalized Queries
+
+Do NOT include queries dependent on real-time user history or geolocation.
+
+Output your {num_queries} diverse queries.
