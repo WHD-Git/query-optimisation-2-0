@@ -1,7 +1,4 @@
-import query_processor
-from query_processor import run_processor
-import folder_operations
-import os
+from query_optimiser import query_processor
 
 import os
 

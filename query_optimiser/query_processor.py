@@ -5,6 +5,14 @@ import sys
 import subprocess
 import json
 import pandas as pd
+from pathlib import Path
+from dotenv import load_dotenv
+
+PACKAGE_DIR = Path(__file__).resolve().parent          # .../query_optimiser
+REPO_ROOT = PACKAGE_DIR.parent                         # .../submodular-optimization
+PROMPTS_DIR = REPO_ROOT / "prompts"
+
+load_dotenv(REPO_ROOT / ".env")
 
 logging.basicConfig(level=logging.INFO, format='%(asctime)s - %(levelname)s - %(message)s')
 logger = logging.getLogger(__name__)
@@ -26,7 +34,7 @@ class QueryProcessor:
         """
         self.num_queries_or_range = num_queries_or_range
         self.k_value = k_value
-        self.project_directory = project_directory or os.getcwd()
+        self.project_directory = str(Path(project_directory).resolve()) if project_directory else str(REPO_ROOT)
         self.prompt_file = prompt_file
         self.output_dir = output_dir or os.getcwd()
         self.temp_files = []  # Track temporary files for cleanup
@@ -48,7 +56,7 @@ class QueryProcessor:
             logger.warning("Make sure you're in the correct Node.js project directory")
 
         # Check if prompt file exists
-        prompt_file_path = os.path.join(self.project_directory, self.prompt_file)
+        prompt_file_path = os.path.join(self.project_directory, "prompts", self.prompt_file)
         if not os.path.exists(prompt_file_path):
             logger.error(f"Prompt file not found: {prompt_file_path}")
             logger.error("Make sure the prompt file exists in your project directory")
@@ -253,10 +261,17 @@ class QueryProcessor:
 
         try:
             # Step 1: Run generate command with proper prompt file
+            prompt_arg = self.prompt_file
+
+            # If prompts are stored under /prompts, pass a relative path that Node can find from project_directory
+            prompts_candidate = os.path.join(self.project_directory, "prompts", self.prompt_file)
+            if os.path.exists(prompts_candidate):
+                prompt_arg = os.path.join("prompts", self.prompt_file)
+
             generate_cmd = [
                 "npm", "run", "generate",
-                self.prompt_file,  # Use the actual prompt file
-                query,  # The query itself
+                prompt_arg,
+                query,
                 self.num_queries_or_range
             ]
 

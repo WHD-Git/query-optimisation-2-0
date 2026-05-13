@@ -1,0 +1,15 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "query-optimiser"
+version = "0.1.0"
+description = "Python wrapper around Node-based submodular optimisation pipeline"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = ["pandas>=2.0", "python-dotenv>=1.0"]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["query_optimiser*"]

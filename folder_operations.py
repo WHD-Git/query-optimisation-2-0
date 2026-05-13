@@ -1,11 +1,5 @@
-import requests
-import json
 import os
-import csv
-import pandas as pd
-import numpy as np
-import datetime
-import query_processor
+
 
 def find_csv(directory):
     os.chdir(directory)
