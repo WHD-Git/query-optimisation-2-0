@@ -1,0 +1,10 @@
+LICENSE
+README.md
+pyproject.toml
+query_optimiser/__init__.py
+query_optimiser/query_processor.py
+query_optimiser.egg-info/PKG-INFO
+query_optimiser.egg-info/SOURCES.txt
+query_optimiser.egg-info/dependency_links.txt
+query_optimiser.egg-info/requires.txt
+query_optimiser.egg-info/top_level.txt
